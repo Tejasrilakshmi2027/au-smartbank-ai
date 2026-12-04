@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+chroma_db/
+backend/chroma_db/
+backend/data/raw/*.pdf
+.pytest_cache/
+.vscode/
+.idea/
+*.log
+sample.pdf
