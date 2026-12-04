@@ -1,6 +1,11 @@
 fastapi
 uvicorn[standard]
 python-dotenv
+pydantic-settings
+google-genai
+python-multipart
 pypdf
+pymupdf
 sentence-transformers
 chromadb
+rank-bm25
