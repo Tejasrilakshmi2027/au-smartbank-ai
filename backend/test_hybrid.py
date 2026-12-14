@@ -1,17 +1,22 @@
+
 from app.rag.hybrid_search import hybrid_search
 
 questions = [
-    "What is the AMB requirement for AU Value Savings Account?",
-    "What are the debit card annual charges?",
-    "What are the education loan processing charges?"
+    "What are the education loan processing charges?",
+    "విద్యా రుణం ప్రాసెసింగ్ ఛార్జీలు ఎంత?",
+    "एजुकेशन लोन की प्रोसेसिंग फीस कितनी है?"
 ]
 
 for question in questions:
 
-    print("\n" + "=" * 70)
+    print("\n" + "=" * 75)
     print("QUESTION:", question)
 
     results = hybrid_search.search(question, top_k=5)
+
+    if not results:
+        print("NO RESULTS FOUND")
+        continue
 
     for index, result in enumerate(results, start=1):
 
@@ -20,5 +25,5 @@ for question in questions:
         print(f"\nResult {index}")
         print("Source:", metadata.get("source"))
         print("Page:", metadata.get("page"))
-        print("RRF Score:", round(result["score"], 5))
-        print("Content:", result["text"][:350])
+        print("Score:", round(result["score"], 5))
+        print("Content:", result["text"][:300])
